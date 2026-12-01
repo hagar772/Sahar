@@ -1,40 +1,108 @@
-/* Owner: Person 5 - replace values from Figma */
+/* =====================================================================
+   variables.css  -  P5 (Figma foundation)
+   Source: Premium Stays Figma template (Light + Dark), page 1280 x 4888
+   RULE FOR THE TEAM: never write a hex color or a font name directly in
+   your own CSS file. Always use var(--...) so the theme switch works.
+   Theme is switched by:  <html data-theme="light|dark">
+   ===================================================================== */
 
-/* ============================================================
-   TOKENS  (Person 5 owns the real file – paste his variables here
-   once he publishes them, and delete this :root block.)
-   Every value marked FIGMA must be read from the Figma frame.
-   ============================================================ */
 :root {
-  --bg:        #F6EBD9;   /* FIGMA: section background (light) */
-  --surface:   #FFFFFF;   /* FIGMA: accordion item background */
-  --text:      #2B2118;   /* FIGMA: heading / body text */
-  --text-mute: #6E5D4B;   /* FIGMA: secondary text */
-  --accent:    #C8742A;   /* FIGMA: buttons, active chevron */
-  --accent-on: #FFFFFF;   /* FIGMA: text on accent */
-  --border:    #E3D2B8;   /* FIGMA: accordion borders */
-  --cta-bg:    #2B2118;   /* FIGMA: CTA banner background */
-  --cta-text:  #F6EBD9;
+  /* ---------- Page size (from Figma frame) ---------- */
+  --page-width: 1280px;
+  --page-height: 4888px;
 
-  --font: "Inter", system-ui, sans-serif;  /* FIGMA: font family */
+  /* ---------- Fonts ---------- */
+  --font-display: 'Roslindale','Playfair Display', serif;                 /* titles    */
+  --font-logo:    'Playfair Display SC', serif;              /* LOGO      */
+  --font-nav:     'EB Garamond', serif;                      /* nav links */
+  --font-body:    'Raleway', sans-serif;                     /* text      */
+  --font-ui:      'Manrope', sans-serif;                     /* buttons   */
+  --font-accent:  'Old Standard TT', serif;                  /* "35 years", card names */
 
-  /* exact sizes from Figma – replace every one */
-  --page-w: 1440px;        /* FIGMA frame width */
-  --img-w: 560px;          /* FIGMA image width  */
-  --img-h: 600px;          /* FIGMA image height */
-  --img-radius: 24px;
-  --gap-cols: 80px;
-  --section-py: 96px;
+  /* ---------- Colors that are the same in both themes ---------- */
+  --color-on-image:      #FFFFFF;   /* text on top of photos */
+  --color-accent:        #FFA600;   /* small gold labels ("About Us"...) */
+  --color-icon:          #FEA500;   /* gold icons */
+  --color-bracket:       #FFC964;   /* "35 years" box brackets */
+  --color-muted:         #B6B6B6;   /* FAQ answer text */
+  --color-btn-bg:        #FFFFFF;   /* Book Now button */
+  --color-btn-text:      #23262D;
+  --color-nav-line:      #FFFFFF;   /* line under navbar */
+  --color-footer-top:    #FFFFFF;   /* footer is the same in light & dark */
+  --color-footer-bottom: #23262D;
+  --color-footer-text:   #393C42;
+  --color-footer-bar-text: #CFCFCF;
+
+  /* ---------- Google Brand Colors ---------- */
+  --color-google-blue:   #4285F4;
+  --color-google-green:  #34A853;
+  --color-google-yellow: #FBBC05;
+  --color-google-red:    #EA4335;
+
+  /* Image overlays (black with opacity) */
+  --overlay-hero:    rgba(0, 0, 0, 0.58);
+  --overlay-balcony: rgba(0, 0, 0, 0.20);
+  --overlay-pool:    rgba(0, 0, 0, 0.20);
+  --overlay-garden:  rgba(0, 0, 0, 0.38);
+  --overlay-lounge:  rgba(0, 0, 0, 0.35);
+  /* Soft dark spot behind the hero title (Rectangle 1, 878x236) */
+  --hero-spot: radial-gradient(rgba(0, 0, 0, 0.34), rgba(89, 92, 94, 0));
+
+  /* ---------- LIGHT THEME (default) ---------- */
+  --color-bg:             #F7F7F7;
+  --color-text:           #1D1D1D;
+  --color-text-about:     #1D1D1D;
+  --color-text-services:  #1D1D1D;
+  --color-number:         #2C2C2C;              /* the big "35" */
+  --color-bracket-fill:   #F7F7F7;              /* inside the 35 box */
+
+  --color-faq-bg:         rgba(120, 120, 120, 0.09);
+  --color-faq-text:       #1D1D1D;
+
+  --color-review-bg:      rgba(29, 29, 29, 0.03);
+  --color-review-border:  #1D1D1D;
+ /* ---------- Card Borders ---------- */
+  --color-card-border: #1D1D1D;
+  --color-card-border-secondary: #1D1D1D;
+  --color-review-text:    #1D1D1D;
+  --color-dots:           rgba(29, 29, 29, 0.21);
+  --color-arrow-bg:       #1D1D1D;              /* round arrow buttons */
+
+  --color-areas-name:     #9E9D9D;              /* big place name */
+  --color-areas-text:     rgba(29, 29, 29, 0.56);
+  --color-areas-line:     #1D1D1D;
+
+  --color-cta-bg:         rgba(29, 29, 29, 0.10);
+  --color-cta-btn-bg:     #1D1D1D;
+  --color-cta-btn-text:   #FFFFFF;
 }
+
+/* ---------- DARK THEME ---------- */
 [data-theme="dark"] {
-  --bg:        #0B1230;
-  --surface:   #141D45;
-  --text:      #EEF1FF;
-  --text-mute: #A9B3DB;
-  --accent:    #F2B84B;
-  --accent-on: #0B1230;
-  --border:    #26316B;
-  --cta-bg:    #141D45;
-  --cta-text:  #EEF1FF;
-}
+  --color-bg:             #23262D;
+  --color-text:           #FFFFFF;
+  --color-text-about:     #F5F5F5;
+  --color-text-services:  #ECECEC;
+  --color-number:         #FFFFFF;
+  --color-bracket-fill:   #23262D;
 
+  --color-faq-bg:         rgba(255, 255, 255, 0.09);
+  --color-faq-text:       #FFFFFF;
+
+  --color-review-bg:      rgba(255, 255, 255, 0.24);
+  --color-review-border:  #F0F0F0;
+ /* ---------- Card Borders ---------- */
+  --color-card-border: #EAEAEA;
+  --color-card-border-secondary: #C6C6C6;
+  --color-review-text:    #FFFFFF;
+  --color-dots:           rgba(255, 255, 255, 0.21);
+  --color-arrow-bg:       #FFFFFF;
+
+  --color-areas-name:     #FFFFFF;
+  --color-areas-text:     rgba(255, 255, 255, 0.56);
+  --color-areas-line:     #FFFFFF;
+
+  --color-cta-bg:         rgba(255, 255, 255, 0.10);
+  --color-cta-btn-bg:     #FFFFFF;
+  --color-cta-btn-text:   #000000;
+}
