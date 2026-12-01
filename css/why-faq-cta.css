@@ -1,0 +1,46 @@
+/* Owner: Person 3 */
+/* ---------- Why Choose Us ---------- */
+.why { max-width: var(--page-w); margin: 0 auto; padding: var(--section-py) 80px;
+       display: grid; grid-template-columns: var(--img-w) 1fr; gap: var(--gap-cols);
+       align-items: center; }
+.why__img { width: var(--img-w); height: var(--img-h); border-radius: var(--img-radius);
+            object-fit: cover; background: linear-gradient(160deg, #3a2a6e, #0B1230);
+            display: block; }
+.why h2 { font-size: 40px; line-height: 1.2; margin-bottom: 12px; }
+.why__lead { color: var(--text-mute); font-size: 16px; line-height: 1.6; margin-bottom: 32px; max-width: 56ch; }
+
+/* ---------- FAQ accordion ---------- */
+.faq { display: grid; gap: 12px; }
+.faq__item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+             transition: background .4s, border-color .4s; }
+.faq__q { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; padding: 20px 24px;
+          display: flex; justify-content: space-between; align-items: center; gap: 16px;
+          font-size: 18px; font-weight: 600; color: var(--text); }
+.faq__q:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+.faq__icon { flex: none; width: 20px; height: 20px; position: relative; color: var(--accent); }
+.faq__icon::before, .faq__icon::after { content: ""; position: absolute; background: currentColor;
+        left: 50%; top: 50%; transition: transform .25s; }
+.faq__icon::before { width: 14px; height: 2px; transform: translate(-50%, -50%); }
+.faq__icon::after  { width: 2px; height: 14px; transform: translate(-50%, -50%); }
+.faq__item.open .faq__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.faq__item.open .faq__a { grid-template-rows: 1fr; }
+.faq__a > div { overflow: hidden; }
+.faq__a p { padding: 0 24px 20px; color: var(--text-mute); line-height: 1.6; }
+
+/* ---------- CTA banner ---------- */
+.cta { max-width: var(--page-w); margin: 0 auto 96px; padding: 0 80px; }
+.cta__box { background: var(--cta-bg); color: var(--cta-text); border-radius: 24px;
+            padding: 64px; display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+.cta__box h2 { font-size: 36px; max-width: 18ch; line-height: 1.2; }
+.cta__btn { background: var(--accent); color: var(--accent-on); padding: 16px 32px; border-radius: 999px;
+            font-weight: 600; text-decoration: none; white-space: nowrap; }
+.cta__btn:hover { filter: brightness(1.08); }
+
+@media (max-width: 960px) {
+  .why { grid-template-columns: 1fr; padding: 64px 24px; }
+  .why__img { width: 100%; height: auto; aspect-ratio: var(--img-w) / var(--img-h); }
+  .cta { padding: 0 24px; }
+  .cta__box { flex-direction: column; align-items: flex-start; padding: 40px 28px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

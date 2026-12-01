@@ -1,0 +1,40 @@
+/* Owner: Person 5 - replace values from Figma */
+
+/* ============================================================
+   TOKENS  (Person 5 owns the real file – paste his variables here
+   once he publishes them, and delete this :root block.)
+   Every value marked FIGMA must be read from the Figma frame.
+   ============================================================ */
+:root {
+  --bg:        #F6EBD9;   /* FIGMA: section background (light) */
+  --surface:   #FFFFFF;   /* FIGMA: accordion item background */
+  --text:      #2B2118;   /* FIGMA: heading / body text */
+  --text-mute: #6E5D4B;   /* FIGMA: secondary text */
+  --accent:    #C8742A;   /* FIGMA: buttons, active chevron */
+  --accent-on: #FFFFFF;   /* FIGMA: text on accent */
+  --border:    #E3D2B8;   /* FIGMA: accordion borders */
+  --cta-bg:    #2B2118;   /* FIGMA: CTA banner background */
+  --cta-text:  #F6EBD9;
+
+  --font: "Inter", system-ui, sans-serif;  /* FIGMA: font family */
+
+  /* exact sizes from Figma – replace every one */
+  --page-w: 1440px;        /* FIGMA frame width */
+  --img-w: 560px;          /* FIGMA image width  */
+  --img-h: 600px;          /* FIGMA image height */
+  --img-radius: 24px;
+  --gap-cols: 80px;
+  --section-py: 96px;
+}
+[data-theme="dark"] {
+  --bg:        #0B1230;
+  --surface:   #141D45;
+  --text:      #EEF1FF;
+  --text-mute: #A9B3DB;
+  --accent:    #F2B84B;
+  --accent-on: #0B1230;
+  --border:    #26316B;
+  --cta-bg:    #141D45;
+  --cta-text:  #EEF1FF;
+}
+
