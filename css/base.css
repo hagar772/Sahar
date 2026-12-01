@@ -1,5 +1,40 @@
-/* Owner: Person 5 */
-* { box-sizing: border-box; margin: 0; }
-body { font-family: var(--font); background: var(--bg); color: var(--text);
-       transition: background .4s, color .4s; }
 
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 31.37px;
+  /* smooth day <-> night change */
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+img { display: block; max-width: none; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font: inherit; cursor: pointer; border: 0; background: none; }
+
+/* Landing page canvas: exact Figma size. Sections use position:relative
+   inside; images that stick out (carousel) are clipped. */
+.page {
+  position: relative;
+  width: var(--page-width);          /* 1280px */
+  min-height: var(--page-height);    /* 4888px */
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* ---------- Typography presets (values come from Figma) ---------- */
+.t-logo        { font-family: var(--font-logo);    font-weight: 400; font-size: 40px; line-height: 53.32px; }
+.t-nav-link    { font-family: var(--font-nav);     font-weight: 400; font-size: 22px; line-height: 25.41px; letter-spacing: -0.44px; }
+.t-btn         { font-family: var(--font-ui);      font-weight: 600; font-size: 15px; line-height: 25.41px; letter-spacing: -0.44px; }
+.t-hero-title  { font-family: var(--font-display); font-weight: 700; font-size: 42px; line-height: 30.03px; letter-spacing: 1px; text-transform: capitalize; }
+.t-hero-sub    { font-family: var(--font-ui);      font-weight: 500; font-size: 21px; line-height: 38.45px; letter-spacing: 1px; text-transform: capitalize; }
+.t-label       { font-family: var(--font-body);    font-weight: 400; font-size: 17px; line-height: 31.37px; letter-spacing: 3px; color: var(--color-accent); }
+.t-h2          { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 42px; letter-spacing: -0.55px; }
+.t-body        { font-family: var(--font-body);    font-weight: 400; font-size: 16px; line-height: 31.37px; }
+.t-card-name   { font-family: var(--font-accent);  font-weight: 400; font-size: 20px; line-height: 31.37px; color: var(--color-on-image); }
