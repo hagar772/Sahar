@@ -1,1 +1,173 @@
-<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><title>booking</title><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/shared.css"><link rel="stylesheet" href="../css/pages.css"></head><body></body></html>
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Your Trip | Sahar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display+SC&family=Playfair+Display:wght@700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/booking.css">
+</head>
+<body>
+
+  <!-- Navbar (Person 6 component) -->
+  <div id="navbar-slot" data-component="../components/navbar.html"></div>
+
+  <main class="booking">
+    <header class="booking__head">
+      <p class="t-label">BOOK YOUR TRIP</p>
+      <h1 class="t-h2 booking__title">Choose Your Stargazing Package</h1>
+      <p class="t-body booking__lead">Pick a package, tell us when you are coming, and we will take care of the desert, the telescopes and the tea.</p>
+    </header>
+
+    <!-- Step 1: packages -->
+    <section class="booking__packages" aria-labelledby="pkg-title">
+      <h2 id="pkg-title" class="t-h2 booking__section-title">1. Select a package</h2>
+
+      <div class="packages" role="radiogroup" aria-label="Packages">
+        <label class="package" data-price="1800">
+          <input type="radio" name="package" value="Stargazer Night" form="booking-form" required>
+          <span class="package__body">
+            <span class="package__name">Stargazer Night</span>
+            <span class="package__duration">1 night · Bahariya Oasis</span>
+            <span class="package__price"><strong>EGP 1,800</strong> / person</span>
+            <ul class="package__list">
+              <li>Desert camp &amp; dinner</li>
+              <li>Guided constellation tour</li>
+              <li>Telescope session</li>
+            </ul>
+          </span>
+        </label>
+
+        <label class="package package--featured" data-price="3400">
+          <input type="radio" name="package" value="Milky Way Escape" form="booking-form">
+          <span class="package__body">
+            <span class="package__badge">Most popular</span>
+            <span class="package__name">Milky Way Escape</span>
+            <span class="package__duration">2 nights · White Desert</span>
+            <span class="package__price"><strong>EGP 3,400</strong> / person</span>
+            <ul class="package__list">
+              <li>Everything in Stargazer Night</li>
+              <li>4x4 dune safari</li>
+              <li>Astrophotography workshop</li>
+            </ul>
+          </span>
+        </label>
+
+        <label class="package" data-price="5600">
+          <input type="radio" name="package" value="Deep Sky Expedition" form="booking-form">
+          <span class="package__body">
+            <span class="package__name">Deep Sky Expedition</span>
+            <span class="package__duration">4 nights · Siwa &amp; Farafra</span>
+            <span class="package__price"><strong>EGP 5,600</strong> / person</span>
+            <ul class="package__list">
+              <li>Private astronomer guide</li>
+              <li>Premium tents</li>
+              <li>All meals &amp; transfers</li>
+            </ul>
+          </span>
+        </label>
+      </div>
+      <p class="field__error" id="package-error" role="alert" hidden></p>
+    </section>
+
+    <!-- Step 2: details -->
+    <section class="booking__form-wrap" aria-labelledby="details-title">
+      <h2 id="details-title" class="t-h2 booking__section-title">2. Your details</h2>
+
+      <form id="booking-form" class="booking-form" novalidate>
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Your full name" autocomplete="name" required minlength="3">
+          <p class="field__error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <p class="field__error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX" autocomplete="tel" required>
+          <p class="field__error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="date">Trip date</label>
+          <input type="date" id="date" name="date" required>
+          <p class="field__error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="guests">Guests</label>
+          <input type="number" id="guests" name="guests" min="1" max="12" value="1" required>
+          <p class="field__error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="destination">Destination</label>
+          <select id="destination" name="destination" required>
+            <option value="">Choose a destination</option>
+            <option>Bahariya Oasis</option>
+            <option>White Desert</option>
+            <option>Siwa Oasis</option>
+            <option>Farafra</option>
+          </select>
+          <p class="field__error" role="alert" hidden></p>
+        </div>
+
+        <div class="field field--full">
+          <label for="notes">Special requests <span class="field__optional">(optional)</span></label>
+          <textarea id="notes" name="notes" rows="4" maxlength="300" placeholder="Dietary needs, photography gear, anything else..."></textarea>
+        </div>
+
+        <div class="field field--full field--check">
+          <label class="check">
+            <input type="checkbox" id="terms" name="terms" required>
+            <span>I agree to the booking terms and cancellation policy.</span>
+          </label>
+          <p class="field__error" role="alert" hidden></p>
+        </div>
+
+        <!-- Live summary -->
+        <aside class="summary field--full" aria-live="polite">
+          <h3 class="summary__title">Booking summary</h3>
+          <dl class="summary__rows">
+            <div><dt>Package</dt><dd id="sum-package">Not selected</dd></div>
+            <div><dt>Guests</dt><dd id="sum-guests">1</dd></div>
+            <div class="summary__total"><dt>Total</dt><dd id="sum-total">EGP 0</dd></div>
+          </dl>
+        </aside>
+
+        <button type="submit" class="booking__submit t-btn">Confirm Booking</button>
+      </form>
+
+      <div id="booking-success" class="booking__success" role="status" hidden>
+        <h2 class="t-h2">Booking received!</h2>
+        <p class="t-body" id="booking-success-text"></p>
+        <a href="../index.html" class="booking__submit t-btn">Back to Home</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Person 6 component) -->
+  <div id="footer-slot" data-component="../components/footer.html"></div>
+
+  <script src="../js/theme.js"></script>
+  <script src="../js/validation.js"></script>
+  <script>
+    /* Load shared navbar/footer once Person 6 fills them in (needs a local server). */
+    document.querySelectorAll('[data-component]').forEach(function (slot) {
+      fetch(slot.dataset.component).then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (html) { slot.innerHTML = html; }).catch(function () {});
+    });
+  </script>
+</body>
+</html>
