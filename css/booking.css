@@ -1,0 +1,99 @@
+/* =====================================================================
+   BOOKING PAGE  (Person 8)  -- every selector is prefixed .booking /
+   .package / .summary / .field so it cannot clash with P7 / P9 blocks.
+   Colors come only from variables.css.
+   ===================================================================== */
+.booking {
+  --booking-width: 1000px;
+  --booking-radius: 12px;
+  --booking-gap: 24px;
+  --color-error: #EA4335;            /* = --color-google-red; P5: move to variables.css if you like */
+  --color-field-bg: var(--color-faq-bg);
+  --color-field-border: var(--color-card-border);
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 80px 40px 100px;
+}
+.booking__head { text-align: center; max-width: var(--booking-width); margin: 0 auto 56px; }
+.booking__title { margin: 8px 0 12px; font-size: 40px; line-height: 1.2; }
+.booking__lead { color: var(--color-areas-text); }
+.booking__section-title { margin-bottom: 24px; }
+.booking__packages, .booking__form-wrap { max-width: var(--booking-width); margin: 0 auto 64px; }
+
+/* ---- packages ---- */
+.packages { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--booking-gap); }
+.package { position: relative; display: block; cursor: pointer; }
+.package input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.package__body {
+  display: flex; flex-direction: column; gap: 6px; height: 100%;
+  padding: 28px 24px; border: 1px solid var(--color-card-border-secondary);
+  border-radius: var(--booking-radius); background: var(--color-review-bg);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.package:hover .package__body { transform: translateY(-4px); }
+.package input:focus-visible + .package__body { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.package input:checked + .package__body {
+  border-color: var(--color-accent); border-width: 2px; padding: 27px 23px;
+  box-shadow: 0 0 0 4px var(--color-dots);
+}
+.package__badge {
+  align-self: flex-start; padding: 0 12px; border-radius: 99px;
+  background: var(--color-accent); color: var(--color-btn-text);
+  font: 600 12px/22px var(--font-ui);
+}
+.package__name { font-family: var(--font-accent); font-size: 24px; line-height: 1.3; color: var(--color-text); }
+.package__duration { font-family: var(--font-body); font-size: 14px; color: var(--color-areas-text); }
+.package__price { margin: 10px 0; font-family: var(--font-ui); font-size: 15px; }
+.package__price strong { font-size: 24px; font-weight: 700; color: var(--color-accent); }
+.package__list { display: grid; gap: 2px; font-size: 14px; line-height: 24px; }
+.package__list li::before { content: "\2605"; margin-right: 8px; color: var(--color-icon); }
+
+/* ---- form ---- */
+.booking-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px var(--booking-gap); }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field--full { grid-column: 1 / -1; }
+.field label { font: 600 14px/22px var(--font-ui); }
+.field__optional { font-weight: 400; color: var(--color-areas-text); }
+.field input:not([type="checkbox"]), .field select, .field textarea {
+  width: 100%; padding: 12px 16px; font: 400 15px/24px var(--font-body);
+  color: var(--color-text); background: var(--color-field-bg);
+  border: 1px solid var(--color-field-border); border-radius: 8px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.field select option { color: var(--color-btn-text); }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-dots);
+}
+.field--invalid input, .field--invalid select, .field--invalid textarea { border-color: var(--color-error); }
+.field__error { font: 500 13px/20px var(--font-ui); color: var(--color-error); }
+.field--check .check { display: flex; align-items: center; gap: 10px; font: 400 14px/22px var(--font-body); }
+.field--check input { width: 18px; height: 18px; accent-color: var(--color-accent); }
+#package-error { margin-top: 12px; }
+
+/* ---- summary ---- */
+.summary { padding: 24px; border-radius: var(--booking-radius); background: var(--color-cta-bg); }
+.summary__title { margin-bottom: 8px; font: 700 20px/30px var(--font-display); }
+.summary__rows > div { display: flex; justify-content: space-between; padding: 6px 0;
+  border-bottom: 1px solid var(--color-dots); font-size: 15px; }
+.summary__rows dd { font-weight: 700; }
+.summary__rows .summary__total { border-bottom: 0; font-size: 18px; }
+.summary__total dd { color: var(--color-accent); }
+
+/* ---- buttons / success ---- */
+.booking__submit {
+  grid-column: 1 / -1; justify-self: start; display: inline-block;
+  padding: 8px 40px; border-radius: 99px;
+  background: var(--color-cta-btn-bg); color: var(--color-cta-btn-text);
+  transition: transform .2s ease, opacity .2s ease;
+}
+.booking__submit:hover { transform: translateY(-2px); opacity: .9; }
+.booking__success { padding: 48px 24px; text-align: center; border-radius: var(--booking-radius); background: var(--color-cta-bg); }
+.booking__success p { margin: 12px 0 24px; }
+.booking__success[hidden], .booking__packages[hidden], .booking-form[hidden], .field__error[hidden] { display: none; }
+
+/* ---- responsive ---- */
+@media (max-width: 860px) {
+  .packages, .booking-form { grid-template-columns: 1fr; }
+  .booking { padding: 56px 20px 72px; }
+  .booking__title { font-size: 30px; }
+}
