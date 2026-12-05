@@ -1,5 +1,5 @@
 /* =====================================================================
-   shared.css -: navbar, footer, theme toggle, shared utilities
+   shared.css - Person 6: navbar, footer, theme toggle, shared utilities
    Colors / fonts come from variables.css. The px values below are the
    exact Figma coordinates (page 1280 wide) from figma-spec.md.
    ===================================================================== */
@@ -165,3 +165,8 @@
   color: var(--color-btn-text);
 }
 
+/* ---- footer icons: explicit sizes so no other rule can collapse them ---- */
+.footer svg { display: block; flex: none; overflow: visible; }
+.footer__icon-row svg { width: 13px; height: 13px; color: var(--color-footer-text); }
+.footer__social svg   { width: 20px; height: 20px; color: var(--color-footer-bottom); }
+.footer__social a     { flex: none; }
