@@ -106,3 +106,46 @@
   --color-cta-btn-bg:     #FFFFFF;
   --color-cta-btn-text:   #000000;
 }
+:root {
+  /* navbar */
+  --nav-height:        135px;     /* up to and including Line 2 (y=134) */
+  --nav-logo-x:        59px;
+  --nav-logo-y:        45px;
+  --nav-logo-w:        111px;
+  --nav-logo-h:        53px;
+  --nav-links-x:       296px;
+  --nav-links-y:       58px;
+  --nav-links-w:       563.26px;
+  --nav-btn-x:         1122px;
+  --nav-btn-y:         54px;
+  --nav-btn-w:         99px;
+  --nav-btn-h:         42px;
+  --nav-line-x:        59px;
+  --nav-line-y:        134px;
+  --nav-line-w:        1162px;
+  --theme-toggle-x:    1064px;    /* not in Figma: required by the README theme switch */
+
+  /* footer (Group 51: 189 + 87 = 276) */
+  --footer-top-h:      189px;
+  --footer-bar-h:      87px;
+  --footer-logo-x:     70px;
+  --footer-logo-y:     67px;
+  --footer-cols-y:     38px;
+  --footer-col1-x:     302px;
+  --footer-col2-x:     465px;
+  --footer-col3-x:     672px;
+  --footer-col4-x:     987px;
+  --footer-text-size:  16px;      /* Manrope 16 / 21.86 */
+  --footer-line-h:     21.86px;
+  --footer-row-gap:    24.14px;   /* 46px row pitch */
+  --footer-bullet:     4px;
+  --footer-bullet-gap: 19px;
+  --footer-copy-size:  20px;      /* Manrope 20 / 27.32 */
+  --footer-copy-line:  27.32px;
+  --footer-copy-x:     70px;
+  --footer-copy-y:     33px;
+  --footer-social-x:   1082px;
+  --footer-social-y:   23px;
+  --footer-social-size: 41px;
+  --footer-social-gap: 7px;
+}

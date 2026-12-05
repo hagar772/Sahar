@@ -1,30 +1,24 @@
 /* =====================================================================
    shared.css - Person 6: navbar, footer, theme toggle, shared utilities
-   Colors / fonts come from variables.css. The px values below are the
-   exact Figma coordinates (page 1280 wide) from figma-spec.md.
+   Only var(--...) from variables.css is used: no hard-coded colors/sizes.
+   Matches Figma (light + dark): the navbar and footer have no hover or
+   active colors in the design, so none are added here.
    ===================================================================== */
 
-:root {
-  --nav-total-h: 135px;                 /* Line 2 is at y=134 */
-  --color-navbar-solid-bg: #23262D;     /* navbar on inner pages (no hero) */
-  --footer-top-h: 189px;                /* Group 51: 189 + 87 = 276 */
-  --footer-bar-h: 87px;
-}
-
 /* ============================ NAVBAR ============================ */
-/* Landing page: floats over the hero image (inside .page, which is
-   position:relative). Inner pages: add data-variant="solid" on the slot. */
+/* Landing page: floats over the hero image (inside .page, position:relative).
+   Inner pages: put data-variant="solid" on the #navbar-slot. */
 .navbar {
   position: absolute;
   top: 0; left: 0;
   width: 100%;
-  height: var(--nav-total-h);
+  height: var(--nav-height);
   z-index: 50;
   color: var(--color-on-image);
 }
 [data-variant="solid"] > .navbar {
   position: relative;
-  background: var(--color-navbar-solid-bg);
+  background: var(--color-footer-bottom);
 }
 
 .navbar__inner {
@@ -36,27 +30,25 @@
 
 .navbar__logo {
   position: absolute;
-  left: 59px; top: 45px;
+  left: var(--nav-logo-x); top: var(--nav-logo-y);
+  width: var(--nav-logo-w); height: var(--nav-logo-h);
   color: var(--color-on-image);
   white-space: nowrap;
 }
 
 .navbar__links {
   position: absolute;
-  left: 296px; top: 58px;
-  width: 563.26px;
+  left: var(--nav-links-x); top: var(--nav-links-y);
+  width: var(--nav-links-w);
   display: flex;
   justify-content: space-between;
-  color: var(--color-on-image);
 }
-.navbar__links a { color: var(--color-on-image); transition: color .2s; white-space: nowrap; }
-.navbar__links a:hover,
-.navbar__links a.is-active { color: var(--color-accent); }
+.navbar__links a { color: var(--color-on-image); white-space: nowrap; }
 
 .navbar__btn {
   position: absolute;
-  left: 1122px; top: 54px;
-  width: 99px; height: 42px;
+  left: var(--nav-btn-x); top: var(--nav-btn-y);
+  width: var(--nav-btn-w); height: var(--nav-btn-h);
   display: flex; align-items: center; justify-content: center;
   background: var(--color-btn-bg);
   color: var(--color-btn-text);
@@ -64,16 +56,16 @@
 
 .navbar__line {
   position: absolute;
-  left: 59px; top: 134px;
-  width: 1162px; height: 0;
+  left: var(--nav-line-x); top: var(--nav-line-y);
+  width: var(--nav-line-w); height: 0;
   border-top: 1px solid var(--color-nav-line);
 }
 
-/* theme toggle: same look as the Book Now button, sits just left of it */
+/* theme switch: same box as the Book Now button, just left of it */
 .theme-toggle {
   position: absolute;
-  left: 1064px; top: 54px;
-  width: 42px; height: 42px;
+  left: var(--theme-toggle-x); top: var(--nav-btn-y);
+  width: var(--nav-btn-h); height: var(--nav-btn-h);
   display: flex; align-items: center; justify-content: center;
   background: var(--color-btn-bg);
   color: var(--color-btn-text);
@@ -83,7 +75,7 @@
 [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 /* ============================ FOOTER ============================ */
-/* Same in light and dark (Figma): white top, #23262D bottom bar. */
+/* Same in light and dark (Figma): white top, dark bottom bar. */
 .footer__top {
   height: var(--footer-top-h);
   background: var(--color-footer-top);
@@ -100,35 +92,35 @@
   height: 100%;
   margin: 0 auto;
   font-family: var(--font-ui);
-  font-size: 16px;
-  line-height: 21.86px;
+  font-size: var(--footer-text-size);
+  line-height: var(--footer-line-h);
 }
 
 .footer__logo {
   position: absolute;
-  left: 70px; top: 69px;
+  left: var(--footer-logo-x); top: var(--footer-logo-y);
   color: var(--color-footer-text);
 }
 
-.footer__col { position: absolute; top: 38px; }
-.footer__col li { height: 21.86px; margin-bottom: 24.14px; white-space: nowrap; }  /* 46px row pitch */
+.footer__col { position: absolute; top: var(--footer-cols-y); }
+.footer__col li { height: var(--footer-line-h); margin-bottom: var(--footer-row-gap); white-space: nowrap; }
 .footer__col a { color: var(--color-footer-text); }
-.footer__col a:hover { color: var(--color-accent); }
-.footer__col--1 { left: 302px; }
-.footer__col--2 { left: 465px; }
-.footer__col--3 { left: 673px; }
-.footer__col--4 { left: 987px; }
+.footer__col--1 { left: var(--footer-col1-x); }
+.footer__col--2 { left: var(--footer-col2-x); }
+.footer__col--3 { left: var(--footer-col3-x); }
+.footer__col--4 { left: var(--footer-col4-x); }
 
 /* columns 1, 2 and 4: small square bullet */
 .footer__col--1 li,
 .footer__col--2 li,
-.footer__col--4 li { position: relative; padding-left: 19px; }
+.footer__col--4 li { position: relative; padding-left: var(--footer-bullet-gap); }
 .footer__col--1 li::before,
 .footer__col--2 li::before,
 .footer__col--4 li::before {
   content: "";
-  position: absolute; left: 0; top: 9px;
-  width: 4px; height: 4px;
+  position: absolute; left: 0; top: 50%;
+  width: var(--footer-bullet); height: var(--footer-bullet);
+  margin-top: calc(var(--footer-bullet) / -2);
   background: var(--color-footer-text);
 }
 
@@ -137,25 +129,30 @@
 
 .footer__copy {
   position: absolute;
-  left: 70px; top: 0;
-  height: 100%;
-  display: flex; align-items: center;
-  font-size: 20px;
-  line-height: 27.32px;
+  left: var(--footer-copy-x); top: var(--footer-copy-y);
+  font-size: var(--footer-copy-size);
+  line-height: var(--footer-copy-line);
   color: var(--color-footer-bar-text);
+  white-space: nowrap;
 }
 .footer__social {
   position: absolute;
-  left: 1082px; top: 23px;
-  display: flex; gap: 7px;
+  left: var(--footer-social-x); top: var(--footer-social-y);
+  display: flex; gap: var(--footer-social-gap);
 }
 .footer__social a {
-  width: 41px; height: 41px;
+  flex: none;
+  width: var(--footer-social-size); height: var(--footer-social-size);
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%;
   background: var(--color-btn-bg);
-  color: var(--color-footer-bottom);
+  color: var(--color-footer-text);
 }
+
+/* icons: explicit sizes so no other rule can collapse them */
+.footer svg { display: block; flex: none; overflow: visible; }
+.footer__icon-row svg { width: 13px; height: 13px; color: var(--color-footer-text); }
+.footer__social svg   { width: 20px; height: 20px; }
 
 /* ======================= shared utilities ======================= */
 .btn {
@@ -164,9 +161,3 @@
   background: var(--color-btn-bg);
   color: var(--color-btn-text);
 }
-
-/* ---- footer icons: explicit sizes so no other rule can collapse them ---- */
-.footer svg { display: block; flex: none; overflow: visible; }
-.footer__icon-row svg { width: 13px; height: 13px; color: var(--color-footer-text); }
-.footer__social svg   { width: 20px; height: 20px; color: var(--color-footer-bottom); }
-.footer__social a     { flex: none; }

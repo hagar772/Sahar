@@ -1,5 +1,5 @@
 /* =====================================================================
-   theme.js - 
+   theme.js - Person 6
    1) applies the saved theme (data-theme on <html>) as early as possible
    2) toggles light/dark from any #theme-toggle button
    3) loads shared components into <div data-component="..."> slots
@@ -26,13 +26,11 @@
 
   /* 3) components */
   function fixLinks(slot, inRoot) {
-    var here = location.pathname.replace(/\/$/, '/index.html');
     slot.querySelectorAll('a[href]').forEach(function (a) {
       var href = a.getAttribute('href');
       /* component files are written relative to /components, i.e. "../x".
          Pages in /pages already match; pages in the root drop the "../". */
       if (inRoot && href.indexOf('../') === 0) a.setAttribute('href', href.slice(3));
-      if (a.pathname === here && !a.hash) a.classList.add('is-active');
     });
   }
 
