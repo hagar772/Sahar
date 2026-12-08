@@ -1,14 +1,13 @@
-/* Owner: see README */
 @charset "UTF-8";
 
 /* ========== HERO ========== */
 .hero {
-  position: relative;    
-  width: 1280px;           
-  height: 785px;           
+  position: relative;      
+  width: 1280px;          
+  height: 785px;          
 }
 .hero-img {
-  width: 1280px;         
+  width: 1280px;           
   height: 785px;
 }
 .hero-dark {
@@ -25,18 +24,18 @@
   top: 289px;
   width: 878px;
   height: 236px;
-  background: var(--hero-spot);     
+  background: var(--hero-spot);      
 }
 .hero-title {
   position: absolute;
   left: 0;
   top: 337px;
   width: 1280px;
-  text-align: center;                
+  text-align: center;               
   color: var(--color-on-image);     
   font-family: var(--font-display);  
   font-size: 42px;                   
-  line-height: 30px;                
+  line-height: 30px;                 
   letter-spacing: 1px;               
 }
 .hero-sub {
@@ -52,7 +51,7 @@
   line-height: 38px;
   letter-spacing: 1px;
 }
-.hero-arrow {                       
+.hero-arrow {                        
   position: absolute;
   left: 635px;
   top: 732px;
@@ -60,15 +59,15 @@
   height: 10px;
   border-right: 2px solid var(--color-on-image);
   border-bottom: 2px solid var(--color-on-image);
-  transform: rotate(45deg);         
+  transform: rotate(45deg);          
 }
 
 /* ========== ABOUT ========== */
 .about {
   position: relative;
   width: 1280px;
-  height: 478px;                     
-  color: var(--color-text-about);   
+  height: 478px;                      
+  color: var(--color-text-about);    
 }
 .years-box {
   position: absolute;
@@ -83,13 +82,13 @@
   top: 0;
   width: 60px;
   height: 107px;
-  border-top: 3px solid var(--color-bracket);    
-  border-bottom: 3px solid var(--color-bracket); 
-  border-left: 4px solid var(--color-bracket);   
+  border-top: 3px solid var(--color-bracket);      
+  border-bottom: 3px solid var(--color-bracket);   
+  border-left: 4px solid var(--color-bracket);     
 }
 .bracket-right {
   position: absolute;
-  right: 0;                         
+  right: 0;                        
   top: 0;
   width: 60px;
   height: 107px;
@@ -138,7 +137,7 @@
   position: absolute;
   left: 677px;
   top: 100px;
-  width: 519px;                     
+  width: 519px;                       
   font-family: var(--font-ui);
   line-height: 31px;
 }
