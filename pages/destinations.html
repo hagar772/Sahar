@@ -1,12 +1,90 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-    <head>
-        <meta charset="UTF-8">
-        <title>destinations</title>
-        <link rel="stylesheet" href="../css/variables.css">
-        <link rel="stylesheet" href="../css/base.css">
-        <link rel="stylesheet" href="../css/shared.css">
-        <link rel="stylesheet" href="../css/pages.css">
-    </head>
-    <body></body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destinations | Sahar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display+SC&family=Playfair+Display:wght@700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/destinations.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+
+  <!-- Navbar (Person 6 component) -->
+  <div id="navbar-slot" data-variant="solid" data-component="../components/navbar.html"></div>
+
+  <main class="dest">
+    <header class="dest__head">
+      <p class="t-label">DESTINATIONS</p>
+      <h1 class="t-h2 dest__title">Where the Sky Is Darkest</h1>
+      <p class="t-body dest__lead">Four Egyptian desert and oasis locations chosen for clear, dark night skies. Pick one and book your stargazing trip.</p>
+    </header>
+
+    <div class="dest__tools">
+      <input type="search" id="dest-search" placeholder="Search a destination" aria-label="Search destinations">
+      <div class="dest__filters" role="group" aria-label="Filter by type">
+        <button type="button" class="dest__chip is-active" data-filter="all">All</button>
+        <button type="button" class="dest__chip" data-filter="oasis">Oasis</button>
+        <button type="button" class="dest__chip" data-filter="desert">Desert</button>
+      </div>
+    </div>
+
+    <section class="dest__grid" id="dest-grid" aria-label="Destinations">
+
+      <article class="dest-card" data-type="oasis" data-name="Bahariya Oasis">
+        <div class="dest-card__media"><img src="../images/destinations/bahariya.jpg" alt="Bahariya Oasis desert camp under the stars" loading="lazy" onerror="this.remove()"></div>
+        <div class="dest-card__body">
+          <h2 class="dest-card__name">Bahariya Oasis</h2>
+          <p class="dest-card__text">A close desert camp with wide open skies. The easiest first trip from Cairo.</p>
+          <p class="dest-card__meta"><span>Stargazer Night · 1 night</span><strong>From EGP 1,800</strong></p>
+          <a class="dest-card__btn t-btn" href="booking.html?destination=Bahariya%20Oasis">Book this trip</a>
+        </div>
+      </article>
+
+      <article class="dest-card" data-type="desert" data-name="White Desert">
+        <div class="dest-card__media"><img src="../images/destinations/white-desert.jpg" alt="White Desert chalk formations at night" loading="lazy" onerror="this.remove()"></div>
+        <div class="dest-card__body">
+          <h2 class="dest-card__name">White Desert</h2>
+          <p class="dest-card__text">Chalk rock formations, dune safaris and the Milky Way overhead.</p>
+          <p class="dest-card__meta"><span>Milky Way Escape · 2 nights</span><strong>From EGP 3,400</strong></p>
+          <a class="dest-card__btn t-btn" href="booking.html?destination=White%20Desert">Book this trip</a>
+        </div>
+      </article>
+
+      <article class="dest-card" data-type="oasis" data-name="Siwa Oasis">
+        <div class="dest-card__media"><img src="../images/destinations/siwa.jpg" alt="Siwa Oasis palm grove" loading="lazy" onerror="this.remove()"></div>
+        <div class="dest-card__body">
+          <h2 class="dest-card__name">Siwa Oasis</h2>
+          <p class="dest-card__text">Palm groves and salt lakes far from city light, with a private astronomer guide.</p>
+          <p class="dest-card__meta"><span>Deep Sky Expedition · 4 nights</span><strong>From EGP 5,600</strong></p>
+          <a class="dest-card__btn t-btn" href="booking.html?destination=Siwa%20Oasis">Book this trip</a>
+        </div>
+      </article>
+
+      <article class="dest-card" data-type="desert" data-name="Farafra">
+        <div class="dest-card__media"><img src="../images/destinations/farafra.jpg" alt="Farafra desert landscape" loading="lazy" onerror="this.remove()"></div>
+        <div class="dest-card__body">
+          <h2 class="dest-card__name">Farafra</h2>
+          <p class="dest-card__text">A quiet desert stop with some of the darkest skies on the route.</p>
+          <p class="dest-card__meta"><span>Deep Sky Expedition · 4 nights</span><strong>From EGP 5,600</strong></p>
+          <a class="dest-card__btn t-btn" href="booking.html?destination=Farafra">Book this trip</a>
+        </div>
+      </article>
+
+    </section>
+
+    <p class="dest__empty t-body" id="dest-empty" hidden>No destination matches your search. Clear the search or choose All.</p>
+  </main>
+
+  <!-- Footer (Person 6 component) -->
+  <div id="footer-slot" data-component="../components/footer.html"></div>
+
+  <script src="../js/destinations.js"></script>
+</body>
 </html>
+

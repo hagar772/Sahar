@@ -1,13 +1,17 @@
-/* Owner: Person 3 */
-/* FAQ accordion: one item open at a time */
-document.querySelectorAll('.faq__q').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const item = btn.parentElement;
-    const willOpen = !item.classList.contains('open');
-    document.querySelectorAll('.faq__item').forEach(i => {
-      i.classList.remove('open');
-      i.querySelector('.faq__q').setAttribute('aria-expanded', 'false');
+(function () {
+  const items = document.querySelectorAll('#faq .faq__item');
+  items.forEach(function (item) {
+    const btn = item.querySelector('.faq__q');
+    btn.addEventListener('click', function () {
+      const willOpen = !item.classList.contains('open');
+      items.forEach(function (other) {
+        other.classList.remove('open');
+        other.querySelector('.faq__q').setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
     });
-    if (willOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
   });
-});
+})();
