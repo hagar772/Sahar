@@ -1,7 +1,7 @@
 /* Owner: P8 (booking) + P9 (contact) -- shared file.
    Each page's block is wrapped so they don't clash. Shared helpers are on window.SaharValidate. */
 
-/* ---------------- Shared helpers ---------------- */
+/*  Shared helpers  */
 window.SaharValidate = window.SaharValidate || {
   rules: {
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); },
@@ -24,7 +24,7 @@ window.SaharValidate = window.SaharValidate || {
   }
 };
 
-/* ---------------- P8: Booking form ---------------- */
+/*  P8: Booking form */
 (function () {
   var form = document.getElementById('booking-form');
   if (!form) return;
@@ -141,7 +141,116 @@ window.SaharValidate = window.SaharValidate || {
     document.getElementById('booking-success').hidden = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-
+// prefill destination from ?destination=...
+  try {
+    var wanted = new URLSearchParams(location.search).get('destination');
+    if (wanted) {
+      var sel = form.elements.destination;
+      Array.prototype.some.call(sel.options, function (o) {
+        if (o.value.toLowerCase() === wanted.trim().toLowerCase()) { sel.value = o.value; return true; }
+      });
+    }
+  } catch (err) {}
   updateSummary();
+})();
+
+/*  P9: Contact form  */
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+
+  var V = window.SaharValidate;
+  var msg = form.elements.message;
+  var count = document.getElementById('c-count');
+  var MIN_MSG = 10;
+
+  // each check returns an error message, or '' when valid
+  var checks = {
+    fullName: function (el) {
+      if (!el.value.trim()) return 'Please enter your full name.';
+      if (!V.rules.name(el.value)) return 'Name must be at least 3 letters (letters only).';
+      return '';
+    },
+    email: function (el) {
+      if (!el.value.trim()) return 'Please enter your email.';
+      return V.rules.email(el.value.trim()) ? '' : 'Enter a valid email, e.g. you@example.com.';
+    },
+    phone: function (el) {
+      // optional: only checked when something is typed
+      if (!el.value.trim()) return '';
+      return V.rules.phone(el.value) ? '' : 'Enter a valid Egyptian mobile number, e.g. 01012345678.';
+    },
+    subject: function (el) { return el.value ? '' : 'Please choose a subject.'; },
+    message: function (el) {
+      var t = el.value.trim();
+      if (!t) return 'Please write your message.';
+      if (t.length < MIN_MSG) return 'Message must be at least ' + MIN_MSG + ' characters.';
+      return '';
+    }
+  };
+
+  function validateField(el) {
+    var fn = checks[el.name];
+    if (!fn) return true;
+    var m = fn(el);
+    if (m) { V.showError(el, m); return false; }
+    V.clearError(el);
+    return true;
+  }
+
+  function updateCount() {
+    count.textContent = msg.value.length + ' / ' + msg.maxLength;
+  }
+
+  // live feedback: validate on blur, re-validate while fixing an invalid field
+  Object.keys(checks).forEach(function (name) {
+    var el = form.elements[name];
+    if (!el) return;
+    el.addEventListener('blur', function () { validateField(el); });
+    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function () {
+      if (el.getAttribute('aria-invalid')) validateField(el);
+    });
+  });
+  msg.addEventListener('input', updateCount);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    Object.keys(checks).forEach(function (name) {
+      var el = form.elements[name];
+      if (el && !validateField(el) && !firstBad) firstBad = el;
+    });
+    if (firstBad) { firstBad.focus(); return; }
+
+    var data = {
+      name: form.elements.fullName.value.trim(),
+      email: form.elements.email.value.trim(),
+      phone: form.elements.phone.value.trim(),
+      subject: form.elements.subject.value,
+      message: msg.value.trim()
+    };
+    try { localStorage.setItem('saharContact', JSON.stringify(data)); } catch (err) {}
+
+    document.getElementById('contact-success-text').textContent =
+      'Thank you, ' + data.name.split(' ')[0] + '! We received your message about "' +
+      data.subject + '" and will reply to ' + data.email + ' within one working day.';
+    form.hidden = true;
+    document.getElementById('contact-success').hidden = false;
+  });
+
+  var again = document.getElementById('contact-again');
+  if (again) again.addEventListener('click', function () {
+    form.reset();
+    Object.keys(checks).forEach(function (name) {
+      var el = form.elements[name];
+      if (el) V.clearError(el);
+    });
+    updateCount();
+    document.getElementById('contact-success').hidden = true;
+    form.hidden = false;
+    form.elements.fullName.focus();
+  });
+
+  updateCount();
 })();
 

@@ -7,7 +7,7 @@
   --booking-width: 1000px;
   --booking-radius: 12px;
   --booking-gap: 24px;
-  --color-error: #EA4335;            /* = --color-google-red; P5: move to variables.css if you like */
+ --color-error: var(--color-google-red);           
   --color-field-bg: var(--color-faq-bg);
   --color-field-border: var(--color-card-border);
   max-width: var(--page-width);

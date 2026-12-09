@@ -1,1 +1,155 @@
-<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><title>about-contact</title><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/shared.css"><link rel="stylesheet" href="../css/pages.css"></head><body></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About &amp; Contact | Sahar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display+SC&family=Playfair+Display:wght@700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/about-contact.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-slot" data-variant="solid" data-component="../components/navbar.html"></div>
+
+  <main class="ac">
+
+    <!-- ABOUT -->
+    <section class="ac-about" id="about" aria-labelledby="about-title">
+      <header class="ac-head">
+        <p class="t-label">ABOUT US</p>
+        <h1 class="t-h2 ac-title" id="about-title">Chasing Dark Skies Since 1991</h1>
+        <p class="t-body ac-lead">Sahar started with one tent, one telescope and a simple idea: the desert has the best night sky in the world, and everyone should see it at least once.</p>
+      </header>
+
+      <div class="ac-story">
+        <img class="ac-story__img" src="../images/about-us.jpg" width="471" height="438" alt="Desert camp with lit tents and a campfire under the Milky Way">
+        <div class="ac-story__text">
+          <h2 class="ac-h3">Who We Are</h2>
+          <p class="t-body">We are a small team of astronomers, desert guides and storytellers based in Bahariya Oasis. Every trip is planned around the moon phase, the weather and the group, so the sky is always at its best when you look up.</p>
+          <p class="t-body">From quiet one-night camps to multi-day expeditions across the White Desert, Siwa and Farafra, we take care of the camp, the dinner, the telescopes and the tea. All you bring is curiosity.</p>
+        </div>
+      </div>
+
+      <ul class="ac-stats" aria-label="Sahar in numbers">
+        <li class="ac-stat"><strong>35</strong><span>Years of experience</span></li>
+        <li class="ac-stat"><strong>4</strong><span>Desert destinations</span></li>
+        <li class="ac-stat"><strong>3</strong><span>Stargazing packages</span></li>
+        <li class="ac-stat"><strong>12</strong><span>Guests per trip, at most</span></li>
+      </ul>
+
+      <div class="ac-values">
+        <article class="ac-value">
+          <h3 class="ac-h3">Expert Guides</h3>
+          <p>Astronomy guides who start from the basics and adapt to your group.</p>
+        </article>
+        <article class="ac-value">
+          <h3 class="ac-h3">Real Telescopes</h3>
+          <p>Quality telescopes and star charts are included in every trip.</p>
+        </article>
+        <article class="ac-value">
+          <h3 class="ac-h3">Pure Sky</h3>
+          <p>Camps chosen far from city light, so the Milky Way is clear to the eye.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="ac-contact" id="contact" aria-labelledby="contact-title">
+      <header class="ac-head">
+        <p class="t-label">CONTACT US</p>
+        <h2 class="t-h2 ac-title" id="contact-title">Plan Your Night With Us</h2>
+        <p class="t-body ac-lead">Questions about a trip, a private group or a custom route? Send us a message and we will reply within one working day.</p>
+      </header>
+
+      <div class="ac-contact__grid">
+
+        <aside class="ac-info" aria-label="Contact information">
+          <div class="ac-info__item">
+            <h3 class="ac-h3">Phone</h3>
+            <p><a href="tel:+201554191219">+20 155 419 1219</a></p>
+          </div>
+          <div class="ac-info__item">
+            <h3 class="ac-h3">Base camp</h3>
+            <p>Bahariya Oasis, Egypt</p>
+          </div>
+          <div class="ac-info__item">
+            <h3 class="ac-h3">Email</h3>
+            <p><a href="mailto:hello@sahar.eg">hello@sahar.eg</a></p>
+            <p><a href="mailto:trips@sahar.eg">trips@sahar.eg</a></p>
+            <p><a href="mailto:support@sahar.eg">support@sahar.eg</a></p>
+          </div>
+          <div class="ac-info__item">
+            <h3 class="ac-h3">Office hours</h3>
+            <p>Sunday to Thursday, 9:00 to 18:00 (Cairo time)</p>
+          </div>
+        </aside>
+
+        <div class="ac-form-wrap">
+          <form id="contact-form" class="ac-form" novalidate>
+            <div class="field">
+              <label for="c-name">Full name</label>
+              <input type="text" id="c-name" name="fullName" placeholder="Your full name" autocomplete="name" required minlength="3">
+              <p class="field__error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input type="email" id="c-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+              <p class="field__error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="c-phone">Phone <span class="field__optional">(optional)</span></label>
+              <input type="tel" id="c-phone" name="phone" placeholder="01XXXXXXXXX" autocomplete="tel">
+              <p class="field__error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="c-subject">Subject</label>
+              <select id="c-subject" name="subject" required>
+                <option value="">Choose a subject</option>
+                <option>Booking question</option>
+                <option>Private or group trip</option>
+                <option>Custom route</option>
+                <option>Other</option>
+              </select>
+              <p class="field__error" role="alert" hidden></p>
+            </div>
+
+            <div class="field field--full">
+              <label for="c-message">Message</label>
+              <textarea id="c-message" name="message" rows="6" maxlength="500" placeholder="Tell us what you have in mind..." required></textarea>
+              <div class="ac-form__meta">
+                <p class="field__error" role="alert" hidden></p>
+                <span class="ac-count" id="c-count" aria-live="polite">0 / 500</span>
+              </div>
+            </div>
+
+            <button type="submit" class="ac-submit t-btn">Send Message</button>
+          </form>
+
+          <div id="contact-success" class="ac-success" role="status" hidden>
+            <h3 class="t-h2">Message sent!</h3>
+            <p class="t-body" id="contact-success-text"></p>
+            <button type="button" class="ac-submit t-btn" id="contact-again">Send another message</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <div id="footer-slot" data-component="../components/footer.html"></div>
+
+  <script src="../js/validation.js"></script>
+</body>
+</html>
