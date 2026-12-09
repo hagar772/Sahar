@@ -141,7 +141,16 @@ window.SaharValidate = window.SaharValidate || {
     document.getElementById('booking-success').hidden = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-
+// prefill destination from ?destination=...
+  try {
+    var wanted = new URLSearchParams(location.search).get('destination');
+    if (wanted) {
+      var sel = form.elements.destination;
+      Array.prototype.some.call(sel.options, function (o) {
+        if (o.value.toLowerCase() === wanted.trim().toLowerCase()) { sel.value = o.value; return true; }
+      });
+    }
+  } catch (err) {}
   updateSummary();
 })();
 
