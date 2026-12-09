@@ -11,12 +11,19 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shared.css">
   <link rel="stylesheet" href="../css/pages.css">
-    <link rel="stylesheet" href="../css/booking.css">
+  <link rel="stylesheet" href="../css/booking.css">
+    <script>
+    /* Load shared navbar/footer once Person 6 fills them in (needs a local server). */
+    document.querySelectorAll('[data-component]').forEach(function (slot) {
+      fetch(slot.dataset.component).then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (html) { slot.innerHTML = html; }).catch(function () {});
+    });
+  </script>
 </head>
 <body>
 
   <!-- Navbar (Person 6 component) -->
-  <div id="navbar-slot" data-component="../components/navbar.html"></div>
+<div id="navbar-slot" data-variant="solid" data-component="../components/navbar.html"></div>
 
   <main class="booking">
     <header class="booking__head">
@@ -162,12 +169,6 @@
 
   <script src="../js/theme.js"></script>
   <script src="../js/validation.js"></script>
-  <script>
-    /* Load shared navbar/footer once Person 6 fills them in (needs a local server). */
-    document.querySelectorAll('[data-component]').forEach(function (slot) {
-      fetch(slot.dataset.component).then(function (r) { return r.ok ? r.text() : ''; })
-        .then(function (html) { slot.innerHTML = html; }).catch(function () {});
-    });
-  </script>
+
 </body>
 </html>
