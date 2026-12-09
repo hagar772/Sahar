@@ -12,13 +12,7 @@
   <link rel="stylesheet" href="../css/shared.css">
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/booking.css">
-    <script>
-    /* Load shared navbar/footer once Person 6 fills them in (needs a local server). */
-    document.querySelectorAll('[data-component]').forEach(function (slot) {
-      fetch(slot.dataset.component).then(function (r) { return r.ok ? r.text() : ''; })
-        .then(function (html) { slot.innerHTML = html; }).catch(function () {});
-    });
-  </script>
+  <script src="../js/theme.js"></script>
 </head>
 <body>
 
@@ -167,7 +161,7 @@
   <!-- Footer (Person 6 component) -->
   <div id="footer-slot" data-component="../components/footer.html"></div>
 
-  <script src="../js/theme.js"></script>
+  
   <script src="../js/validation.js"></script>
 
 </body>
