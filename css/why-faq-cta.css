@@ -1,8 +1,7 @@
 .why {
-  position: absolute;
-  top: 2491px; left: 0;
+  position: relative;
   width: 1280px; height: 438px;
-}
+  margin: 0 0 112px;
 .why__img {
   position: absolute; left: 70px; top: 0;
   width: 471px; height: 438px;
@@ -29,7 +28,6 @@
   color: var(--color-text);
   white-space: nowrap;
 }
-
 .faq {
   position: absolute; left: 588px; top: 105px;
   width: 622px;
@@ -73,9 +71,9 @@
 [data-theme="dark"] .faq__a p { color: var(--color-muted); }
 
 .cta {
-  position: absolute;
-  top: 4446px; left: 0;
+  position: relative;
   width: 1280px; height: 166px;
+  margin-top: 119px;
   overflow: hidden;
 }
 .cta__box {
@@ -85,7 +83,7 @@
   border-radius: 8px;
   transition: background-color 0.6s ease;
 }
-.cta__text { 
+.cta__text {
   position: absolute; left: 56px; top: 50px;
   width: 520px;
   font-family: var(--font-ui);

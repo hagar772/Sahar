@@ -131,13 +131,13 @@
   font-family: var(--font-display);
   font-size: 28px;
   line-height: 42px;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.55px;           
 }
 .about-text {
   position: absolute;
   left: 677px;
   top: 100px;
-  width: 519px;                       
-  font-family: var(--font-ui);
+  width: 519px;                    
+  font-family: var(--font-body);     
   line-height: 31px;
 }
