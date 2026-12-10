@@ -8,11 +8,11 @@
    ===================================================================== */
 
 /* ---------------- WHY CHOOSE US  (y 2491 -> 2929) ---------------- */
-/* gaps assume: Services ends y=2358, Testimonials starts y=3041 (Figma) */
+/* Services (Person 2) already ends at y=2491; Testimonials starts y=3041 (Figma) */
 .why {
   position: relative;
   width: 1280px; height: 438px;
-  margin: 133px 0 112px;                  /* 2358 -> 2491 | 2929 -> 3041 */
+  margin: 0 0 112px;                      /* Services already ends at y=2491 | 2929 -> 3041 */
 }
 .why__img {
   position: absolute; left: 70px; top: 0;
