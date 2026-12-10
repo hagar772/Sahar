@@ -1,4 +1,12 @@
-<!-- Footer Same look in light and dark (as in Figma). -->
+/* components/footer.js - Person 6
+   Plain JS (no fetch), so it also works when the page is opened by
+   double-click (file://). theme.js puts this HTML into the matching
+   <div data-component=".../footer.html"> slot.
+   Links are written relative to /components ("../"); theme.js rewrites
+   them for pages in the project root. */
+window.SaharComponents = window.SaharComponents || {};
+window.SaharComponents.footer = `
+<!-- Footer (Person 6). Same look in light and dark (as in Figma). -->
 <footer class="footer">
   <div class="footer__top">
     <div class="footer__inner">
@@ -20,7 +28,7 @@
         <li class="footer__heading">Contact Info</li>
         <li class="footer__icon-row">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/></svg>
-          <span>+20 155 419 1219</span>
+          <span>+20 100 000 0000</span>
         </li>
         <li class="footer__icon-row">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
@@ -47,3 +55,4 @@
     </div>
   </div>
 </footer>
+`;
