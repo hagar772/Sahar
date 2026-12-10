@@ -15,7 +15,6 @@ window.SaharComponents.navbar = `
     <nav class="navbar__links t-nav-link" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../pages/destinations.html">Destinations</a>
-      <a href="../pages/booking.html">Booking</a>
       <a href="../pages/about-contact.html">About us</a>
       <a href="../pages/about-contact.html#contact">Contact us</a>
     </nav>
