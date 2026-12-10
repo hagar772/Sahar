@@ -1,11 +1,14 @@
 /* =====================================================================
-   theme.js - Person 6
+   theme.js 
    1) applies the saved theme (data-theme on <html>) as early as possible
    2) toggles light/dark from any #theme-toggle button
-   3) loads shared components into <div data-component="..."> slots
+   3) fills shared components into <div data-component="..."> slots
    Load it in <head> (no defer) so there is no light->dark flash.
-   NOTE: components use fetch(), so open the site with Live Server
-   (http://), not by double-clicking the file (file://).
+
+   Components are plain JS files (components/navbar.js, footer.js), loaded
+   with a <script> tag, so everything works on file:// (double-click) AND
+   on Live Server. The slot's data-component value only decides the name
+   and the folder, e.g. "../components/navbar.html" -> navbar.js.
    ===================================================================== */
 (function () {
   var root = document.documentElement;
@@ -25,27 +28,35 @@
   });
 
   /* 3) components */
-  function fixLinks(slot, inRoot) {
-    slot.querySelectorAll('a[href]').forEach(function (a) {
-      var href = a.getAttribute('href');
-      /* component files are written relative to /components, i.e. "../x".
-         Pages in /pages already match; pages in the root drop the "../". */
-      if (inRoot && href.indexOf('../') === 0) a.setAttribute('href', href.slice(3));
-    });
+  function render(slot, name, inRoot) {
+    var html = window.SaharComponents && window.SaharComponents[name];
+    if (!html) return;
+    slot.innerHTML = html;
+    /* component links are written relative to /components ("../x").
+       Pages in /pages already match; pages in the root drop the "../". */
+    if (inRoot) {
+      slot.querySelectorAll('a[href]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (href.indexOf('../') === 0) a.setAttribute('href', href.slice(3));
+      });
+    }
   }
 
   function loadSlot(slot) {
     var url = slot.getAttribute('data-component');
     if (!url) return;
-    var inRoot = url.indexOf('../') !== 0;       /* "components/x.html" => root page */
-    fetch(url)
-      .then(function (r) { return r.ok ? r.text() : ''; })
-      .then(function (html) {
-        if (!html) return;
-        slot.innerHTML = html;
-        fixLinks(slot, inRoot);
-      })
-      .catch(function () { /* file:// or offline: leave the slot empty */ });
+    var inRoot = url.indexOf('../') !== 0;               /* "components/x.html" => root page */
+    var name = url.split('/').pop().replace(/\.html.*$/, '');
+    var src = url.replace(/\.html.*$/, '.js');
+
+    if (window.SaharComponents && window.SaharComponents[name]) {
+      render(slot, name, inRoot);
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = src;
+    s.onload = function () { render(slot, name, inRoot); };
+    document.head.appendChild(s);
   }
 
   document.addEventListener('DOMContentLoaded', function () {

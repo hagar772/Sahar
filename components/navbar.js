@@ -1,12 +1,21 @@
+/* components/navbar.js - Person 6
+   Plain JS (no fetch), so it also works when the page is opened by
+   double-click (file://). theme.js puts this HTML into the matching
+   <div data-component=".../navbar.html"> slot.
+   Links are written relative to /components ("../"); theme.js rewrites
+   them for pages in the project root. */
+window.SaharComponents = window.SaharComponents || {};
+window.SaharComponents.navbar = `
 <!-- Navbar (Person 6). Links are written relative to this folder (../),
      js/theme.js rewrites them when the page is in the project root. -->
 <header class="navbar">
-  <div class="navbar__inner">x
+  <div class="navbar__inner">
     <a class="navbar__logo t-logo" href="../index.html">SAHAR</a>
 
     <nav class="navbar__links t-nav-link" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../pages/destinations.html">Destinations</a>
+      <a href="../pages/booking.html">Booking</a>
       <a href="../pages/about-contact.html">About us</a>
       <a href="../pages/about-contact.html#contact">Contact us</a>
     </nav>
@@ -20,6 +29,4 @@
     <span class="navbar__line" aria-hidden="true"></span>
   </div>
 </header>
-
-<!-- keeps VS Code Live Server from injecting its script inside the SVGs (it injects before </body>) -->
-</body>
+`;

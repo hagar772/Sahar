@@ -1,3 +1,11 @@
+/* components/footer.js - Person 6
+   Plain JS (no fetch), so it also works when the page is opened by
+   double-click (file://). theme.js puts this HTML into the matching
+   <div data-component=".../footer.html"> slot.
+   Links are written relative to /components ("../"); theme.js rewrites
+   them for pages in the project root. */
+window.SaharComponents = window.SaharComponents || {};
+window.SaharComponents.footer = `
 <!-- Footer (Person 6). Same look in light and dark (as in Figma). -->
 <footer class="footer">
   <div class="footer__top">
@@ -47,6 +55,4 @@
     </div>
   </div>
 </footer>
-
-<!-- keeps VS Code Live Server from injecting its script inside the SVGs (it injects before </body>) -->
-</body>
+`;
