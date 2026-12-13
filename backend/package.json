@@ -1,0 +1,13 @@
+{
+  "name": "sahar-backend",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node server.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.4"
+  }
+}
