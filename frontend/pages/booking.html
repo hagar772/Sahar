@@ -26,56 +26,19 @@
       <p class="t-body booking__lead">Pick a package, tell us when you are coming, and we will take care of the desert, the telescopes and the tea.</p>
     </header>
 
-    <!-- Step 1: packages -->
-    <section class="booking__packages" aria-labelledby="pkg-title">
-      <h2 id="pkg-title" class="t-h2 booking__section-title">1. Select a package</h2>
+   <!-- Step 1: packages -->
+<section class="booking__packages" aria-labelledby="pkg-title">
+  <h2 id="pkg-title" class="t-h2 booking__section-title">
+    1. Select a package
+  </h2>
 
-      <div class="packages" role="radiogroup" aria-label="Packages">
-        <label class="package" data-price="1800">
-          <input type="radio" name="package" value="Stargazer Night" form="booking-form" required>
-          <span class="package__body">
-            <span class="package__name">Stargazer Night</span>
-            <span class="package__duration">1 night · Bahariya Oasis</span>
-            <span class="package__price"><strong>EGP 1,800</strong> / person</span>
-            <ul class="package__list">
-              <li>Desert camp &amp; dinner</li>
-              <li>Guided constellation tour</li>
-              <li>Telescope session</li>
-            </ul>
-          </span>
-        </label>
+  <div class="packages" id="packages-container"
+       role="radiogroup" aria-label="Packages">
+    <!-- Package cards will be loaded from the API -->
+  </div>
 
-        <label class="package package--featured" data-price="3400">
-          <input type="radio" name="package" value="Milky Way Escape" form="booking-form">
-          <span class="package__body">
-            <span class="package__badge">Most popular</span>
-            <span class="package__name">Milky Way Escape</span>
-            <span class="package__duration">2 nights · White Desert</span>
-            <span class="package__price"><strong>EGP 3,400</strong> / person</span>
-            <ul class="package__list">
-              <li>Everything in Stargazer Night</li>
-              <li>4x4 dune safari</li>
-              <li>Astrophotography workshop</li>
-            </ul>
-          </span>
-        </label>
-
-        <label class="package" data-price="5600">
-          <input type="radio" name="package" value="Deep Sky Expedition" form="booking-form">
-          <span class="package__body">
-            <span class="package__name">Deep Sky Expedition</span>
-            <span class="package__duration">4 nights · Siwa &amp; Farafra</span>
-            <span class="package__price"><strong>EGP 5,600</strong> / person</span>
-            <ul class="package__list">
-              <li>Private astronomer guide</li>
-              <li>Premium tents</li>
-              <li>All meals &amp; transfers</li>
-            </ul>
-          </span>
-        </label>
-      </div>
-      <p class="field__error" id="package-error" role="alert" hidden></p>
-    </section>
+  <p class="field__error" id="package-error" role="alert" hidden></p>
+</section>
 
     <!-- Step 2: details -->
     <section class="booking__form-wrap" aria-labelledby="details-title">
@@ -161,6 +124,7 @@
   <!-- Footer (Person 6 component) -->
   <div id="footer-slot" data-component="../components/footer.html"></div>
 
-  <script src="../js/validation.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/validation.js"></script>
 </body>
 </html>
