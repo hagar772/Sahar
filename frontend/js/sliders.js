@@ -161,6 +161,45 @@
      2. SERVICE AREAS CAROUSEL
   ================================================== */
 
+  /* Fetch featured destinations, build the slides, then start the carousel. */
+  function loadAreas() {
+
+    var box = document.getElementById('areas-carousel');
+    var status = document.getElementById('areas-status');
+
+    if (!box) return;
+
+    function showStatus(text, isError) {
+      if (!status) return;
+      status.textContent = text;
+      status.hidden = false;
+      status.classList.toggle('is-error', !!isError);
+    }
+
+    showStatus('Loading destinations…', false);
+
+    getDestinations({ featured: 'true' }).then(function (list) {
+
+      if (!Array.isArray(list) || !list.length) {
+        showStatus('No destinations available yet.', true);
+        return;
+      }
+
+      var html = list.map(function (d) {
+        return '<figure class="slide" data-name="' + escapeHtml(d.title) + '">' +
+          '<img src="' + escapeHtml(d.image) + '" alt="' + escapeHtml(d.title) + '">' +
+          '</figure>';
+      }).join('');
+
+      box.insertAdjacentHTML('beforeend', html);
+      if (status) status.hidden = true;
+      initAreas();
+
+    }).catch(function (err) {
+      showStatus('Could not load destinations: ' + err.message, true);
+    });
+  }
+
   function initAreas() {
 
     var box = document.getElementById('areas-carousel');
@@ -422,7 +461,7 @@
 
   function init() {
     initTestimonials();
-    initAreas();
+    loadAreas();
   }
 
   if (document.readyState === 'loading') {
