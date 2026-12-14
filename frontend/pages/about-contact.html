@@ -39,8 +39,8 @@
 
       <ul class="ac-stats" aria-label="Sahar in numbers">
         <li class="ac-stat"><strong>35</strong><span>Years of experience</span></li>
-        <li class="ac-stat"><strong>4</strong><span>Desert destinations</span></li>
-        <li class="ac-stat"><strong>3</strong><span>Stargazing packages</span></li>
+        <li class="ac-stat"><strong id="stat-destinations">&ndash;</strong><span>Desert destinations</span></li>
+        <li class="ac-stat"><strong id="stat-packages">&ndash;</strong><span>Stargazing packages</span></li>
         <li class="ac-stat"><strong>12</strong><span>Guests per trip, at most</span></li>
       </ul>
 
@@ -132,6 +132,8 @@
               </div>
             </div>
 
+            <p class="field__error field--full" id="contact-error" role="alert" hidden></p>
+
             <button type="submit" class="ac-submit t-btn">Send Message</button>
           </form>
 
@@ -150,6 +152,7 @@
   <!-- Footer -->
   <div id="footer-slot" data-component="../components/footer.html"></div>
 
+  <script src="../js/api.js"></script>
   <script src="../js/validation.js"></script>
   <script src="../js/contact.js"></script>
 </body>

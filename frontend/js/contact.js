@@ -1,6 +1,3 @@
-/* Owner: P9 (contact form).
-   Needs window.SaharValidate, so load js/validation.js BEFORE this file. */
-
 /*  P9: Contact form  */
 (function () {
   var form = document.getElementById('contact-form');
@@ -10,6 +7,8 @@
   var msg = form.elements.message;
   var count = document.getElementById('c-count');
   var MIN_MSG = 10;
+  var sendError = document.getElementById('contact-error');
+  var button = form.querySelector('[type="submit"]');
 
   // each check returns an error message, or '' when valid
   var checks = {
@@ -60,7 +59,7 @@
   });
   msg.addEventListener('input', updateCount);
 
-  form.addEventListener('submit', function (e) {
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
     var firstBad = null;
     Object.keys(checks).forEach(function (name) {
@@ -70,24 +69,38 @@
     if (firstBad) { firstBad.focus(); return; }
 
     var data = {
-      name: form.elements.fullName.value.trim(),
+      fullName: form.elements.fullName.value.trim(),
       email: form.elements.email.value.trim(),
       phone: form.elements.phone.value.trim(),
       subject: form.elements.subject.value,
       message: msg.value.trim()
     };
-    try { localStorage.setItem('saharContact', JSON.stringify(data)); } catch (err) {}
+    sendError.hidden = true;
+    button.disabled = true;
+    button.textContent = 'Sending...';
 
-    document.getElementById('contact-success-text').textContent =
-      'Thank you, ' + data.name.split(' ')[0] + '! We received your message about "' +
-      data.subject + '" and will reply to ' + data.email + ' within one working day.';
-    form.hidden = true;
-    document.getElementById('contact-success').hidden = false;
+    try {
+      await createMessage(data);
+
+      document.getElementById('contact-success-text').textContent =
+        'Thank you, ' + data.fullName.split(' ')[0] + '! We received your message about "' +
+        data.subject + '" and will reply to ' + data.email + ' within one working day.';
+      form.hidden = true;
+      document.getElementById('contact-success').hidden = false;
+    } catch (err) {
+      // keep what the visitor typed so they can try again
+      sendError.textContent = 'Message not sent: ' + err.message;
+      sendError.hidden = false;
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send Message';
+    }
   });
 
   var again = document.getElementById('contact-again');
   if (again) again.addEventListener('click', function () {
     form.reset();
+    sendError.hidden = true;
     Object.keys(checks).forEach(function (name) {
       var el = form.elements[name];
       if (el) V.clearError(el);
@@ -101,3 +114,17 @@
   updateCount();
 })();
 
+/*  P9: About numbers that come from the data  */
+(async function () {
+  var places = document.getElementById('stat-destinations');
+  var packs = document.getElementById('stat-packages');
+  if (!places || !packs) return;
+
+  try {
+    var list = await getDestinations();
+    places.textContent = list.length;
+    packs.textContent = new Set(list.map(function (d) { return d.package; })).size;
+  } catch (err) {
+    console.error('Loading the numbers failed:', err.message);
+  }
+})();
