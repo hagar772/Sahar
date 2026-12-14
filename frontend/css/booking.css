@@ -65,6 +65,9 @@
   outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-dots);
 }
 .field--invalid input, .field--invalid select, .field--invalid textarea { border-color: var(--color-error); }
+.field--invalid .field__error {
+  display: block;
+}
 .field__error { font: 500 13px/20px var(--font-ui); color: var(--color-error); }
 .field--check .check { display: flex; align-items: center; gap: 10px; font: 400 14px/22px var(--font-body); }
 .field--check input { width: 18px; height: 18px; accent-color: var(--color-accent); }
