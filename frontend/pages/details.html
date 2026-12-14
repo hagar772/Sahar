@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destination | Sahar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display+SC&family=Playfair+Display:wght@700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/details.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+
+  <div id="navbar-slot" data-variant="solid" data-component="../components/navbar.html"></div>
+
+  <main class="det" id="det" aria-live="polite" aria-busy="true">
+    <div class="det__state" role="status">
+      <div class="det__skeleton" aria-hidden="true"></div>
+      <p class="det__state-text">Loading destination&hellip;</p>
+    </div>
+  </main>
+
+  <div id="footer-slot" data-component="../components/footer.html"></div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/details.js"></script>
+</body>
+</html>
