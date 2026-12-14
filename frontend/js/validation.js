@@ -59,16 +59,18 @@ window.SaharValidate = window.SaharValidate || {
     pkgError.hidden = true;
   }
 
-  function selectedPackage() {
-    var radio = form.querySelector('input[name="package"]:checked');
-    if (!radio) return null;
+function selectedPackage() {
+  var radio = packagesContainer.querySelector(
+    'input[name="package"]:checked'
+  );
 
-    return {
-      name: radio.value,
-      price: Number(radio.closest('.package').dataset.price)
-    };
-  }
+  if (!radio) return null;
 
+  return {
+    name: radio.value,
+    price: packages[radio.value].price
+  };
+}
   function updateSummary() {
     var p = selectedPackage();
     var n = Math.max(1, parseInt(guests.value, 10) || 1);
@@ -227,10 +229,9 @@ window.SaharValidate = window.SaharValidate || {
         });
 
         if (destination) {
-          var radio = form.querySelector(
+          var radio = packagesContainer.querySelector(
             'input[name="package"][value="' + destination.package + '"]'
           );
-
           if (radio) {
             radio.checked = true;
             updateDestinations(destination._id);
