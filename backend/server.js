@@ -23,8 +23,8 @@ app.use('/api/destinations/:id', function (req, res, next) {
 // 2) the routes
 app.use('/api/destinations', require('./routes/destinations'));
 // #5: remove the // below when routes/bookings.js and routes/messages.js exist
-// app.use('/api/bookings', require('./routes/bookings'));
-// app.use('/api/messages', require('./routes/messages'));
+app.use('/api/bookings', require('./routes/bookings'));
+app.use('/api/messages', require('./routes/messages'));
 
 // 3) the website: "/" opens frontend/index.html
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
