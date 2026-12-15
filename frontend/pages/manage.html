@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage destinations | Sahar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display+SC&family=Playfair+Display:wght@700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/manage.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+
+  <div id="navbar-slot" data-variant="solid" data-component="../components/navbar.html"></div>
+
+  <main class="mng">
+
+    <header class="mng__head">
+      <div>
+        <p class="mng__label t-label">Admin</p>
+        <h1 class="mng__title">Manage destinations</h1>
+        <p class="mng__sub">Add, edit or delete the trips shown on the website.</p>
+      </div>
+      <button class="mng__btn" id="mng-add" type="button">+ Add destination</button>
+    </header>
+
+    <!-- success / error message -->
+    <p class="mng__msg" id="mng-msg" role="status" aria-live="polite" hidden></p>
+
+    <!-- add / edit form (opened by "Add destination" or by a row's Edit button) -->
+    <section class="mng__panel" id="mng-panel" aria-labelledby="mng-form-title" hidden>
+      <h2 class="mng__panel-title" id="mng-form-title">Add destination</h2>
+
+      <form class="mng__form" id="mng-form" novalidate>
+        <div class="mng__field mng__field--wide">
+          <label for="f-title">Title</label>
+          <input id="f-title" name="title" type="text" maxlength="80" required>
+        </div>
+
+        <div class="mng__field mng__field--wide">
+          <label for="f-description">Description</label>
+          <textarea id="f-description" name="description" rows="3" maxlength="400" required></textarea>
+        </div>
+
+        <div class="mng__field">
+          <label for="f-category">Category</label>
+          <select id="f-category" name="category" required></select>
+        </div>
+
+        <div class="mng__field">
+          <label for="f-package">Package</label>
+          <select id="f-package" name="package" required></select>
+        </div>
+
+        <div class="mng__field">
+          <label for="f-price">Price (EGP per person)</label>
+          <input id="f-price" name="price" type="number" readonly>
+        </div>
+
+        <div class="mng__field">
+          <label for="f-duration">Nights</label>
+          <input id="f-duration" name="duration" type="number" readonly>
+        </div>
+
+        <div class="mng__field mng__field--wide">
+          <label for="f-image">Image path <span class="mng__hint">(starts with /, example: /images/destinations/siwa.jpg)</span></label>
+          <input id="f-image" name="image" type="text" placeholder="/images/destinations/siwa.jpg">
+        </div>
+
+        <div class="mng__field mng__field--wide">
+          <span class="mng__static-label">Included in this package</span>
+          <ul class="mng__includes" id="f-includes"><li>Choose a package to see what is included.</li></ul>
+        </div>
+
+        <label class="mng__check mng__field--wide">
+          <input id="f-featured" name="featured" type="checkbox">
+          <span>Featured (shown in the "Service Areas" carousel on the home page)</span>
+        </label>
+
+        <p class="mng__error mng__field--wide" id="mng-form-error" role="alert" hidden></p>
+
+        <div class="mng__actions mng__field--wide">
+          <button class="mng__btn" id="mng-save" type="submit">Save</button>
+          <button class="mng__btn mng__btn--ghost" id="mng-cancel" type="button">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- the table -->
+    <div class="mng__tablebox">
+      <div class="mng__scroll">
+        <table class="mng__table">
+          <thead>
+            <tr>
+              <th scope="col">Image</th>
+              <th scope="col">Title</th>
+              <th scope="col">Category</th>
+              <th scope="col">Package</th>
+              <th scope="col">Price</th>
+              <th scope="col">Nights</th>
+              <th scope="col">Featured</th>
+              <th scope="col"><span class="mng__sr">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="mng-body"></tbody>
+        </table>
+      </div>
+      <div class="mng__state" id="mng-state" role="status" aria-live="polite"></div>
+    </div>
+
+  </main>
+
+  <div id="footer-slot" data-component="../components/footer.html"></div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/manage.js"></script>
+</body>
+</html>
