@@ -54,15 +54,172 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// ----- #4 -----
-router.post('/', function (req, res) {        // POST /api/destinations
-  res.status(501).json({ error: 'Not implemented yet' });
+
+// POST / PUT / DELETE
+
+const { PACKAGES } = require('../data');
+
+const WRITE_FIELDS = [
+  'title',
+  'description',
+  'category',
+  'price',
+  'duration',
+  'package',
+  'image',
+  'includes',
+  'featured'
+];
+
+// Pick only the fields allowed by the API contract
+function pickFields(body) {
+  const data = {};
+
+  WRITE_FIELDS.forEach(function (field) {
+    if (body[field] !== undefined) {
+      data[field] = body[field];
+    }
+  });
+
+  return data;
+}
+
+// Validate request body
+function isValidBody(body) {
+  return body !== null &&
+    typeof body === 'object' &&
+    !Array.isArray(body);
+}
+
+// Return a clear validation error
+function getValidationMessage(err) {
+  if (err.name === 'ValidationError') {
+    return Object.values(err.errors)
+      .map(function (item) {
+        return item.message;
+      })
+      .join(', ');
+  }
+
+  return err.message;
+}
+
+// POST /api/destinations
+router.post('/', async function (req, res) {
+  try {
+    if (!isValidBody(req.body)) {
+      return res.status(400).json({
+        error: 'Request body must be a valid object'
+      });
+    }
+
+    const data = pickFields(req.body);
+    if (
+      (!Array.isArray(data.includes) || data.includes.length === 0) &&
+      PACKAGES[data.package]
+    ) {
+      data.includes = PACKAGES[data.package].includes.slice();
+    }
+
+    const created = await Destination.create(data);
+
+    return res.status(201).json(created);
+
+  } catch (err) {
+    console.error('POST /api/destinations failed:', err);
+
+    if (
+      err.name === 'ValidationError' ||
+      err.name === 'CastError'
+    ) {
+      return res.status(400).json({
+        error: getValidationMessage(err)
+      });
+    }
+
+    return res.status(500).json({
+      error: 'Server error while creating destination'
+    });
+  }
 });
-router.put('/:id', function (req, res) {      // PUT /api/destinations/:id
-  res.status(501).json({ error: 'Not implemented yet' });
+
+// PUT /api/destinations/:id
+router.put('/:id', async function (req, res) {
+  try {
+    if (!ID_RE.test(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid destination id' });
+    }
+
+    if (!isValidBody(req.body)) {
+      return res.status(400).json({ error: 'Invalid request body' });
+    }
+
+    const data = pickFields(req.body);
+
+    if (Object.keys(data).length === 0) {
+      return res.status(400).json({ error: 'No valid fields provided' });
+    }
+
+    const destination = await Destination.findById(req.params.id);
+
+    if (!destination) {
+      return res.status(404).json({ error: 'Destination not found' });
+    }
+
+    destination.set(data);
+
+    // Run document validation, including the package price/duration rules.
+    await destination.validate();
+
+    // Update with Mongoose validators enabled.
+    const updated = await Destination.findByIdAndUpdate(
+      req.params.id,
+      { $set: data },
+      { new: true, runValidators: true }
+    );
+
+    return res.json(updated);
+
+  } catch (err) {
+    console.error('PUT /api/destinations/:id failed:', err);
+
+    if (err.name === 'ValidationError' || err.name === 'CastError') {
+      return res.status(400).json({ error: getValidationMessage(err) });
+    }
+
+    return res.status(500).json({ error: 'Server error while updating destination' });
+  }
 });
-router.delete('/:id', function (req, res) {   // DELETE /api/destinations/:id
-  res.status(501).json({ error: 'Not implemented yet' });
+
+// DELETE /api/destinations/:id
+router.delete('/:id', async function (req, res) {
+  try {
+    if (!ID_RE.test(req.params.id)) {
+      return res.status(400).json({
+        error: 'Invalid destination id'
+      });
+    }
+
+    const deleted = await Destination.findByIdAndDelete(req.params.id);
+
+    if (!deleted) {
+      return res.status(404).json({
+        error: 'Destination not found'
+      });
+    }
+
+    return res.json({
+      message: 'Destination deleted',
+      id: deleted._id
+    });
+
+  } catch (err) {
+    console.error('DELETE /api/destinations/:id failed:', err);
+
+    return res.status(500).json({
+      error: 'Server error while deleting destination'
+    });
+  }
 });
 
 module.exports = router;
